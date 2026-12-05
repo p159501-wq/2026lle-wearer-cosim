@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+2026lle/** -text
+level-walk/results/** -text
+*.mat binary
+*.STL binary
+*.gif binary
+*.png binary

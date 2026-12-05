@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>lle_level_walk</name>
+  <version>0.1.0</version>
+  <description>Supported level walking of a virtual wearer with the 2026lle exoskeleton.</description>
+  <maintainer email="workspace@localhost.invalid">Local simulation workspace</maintainer>
+  <license>Unspecified</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ignition-gazebo6</depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <exec_depend>wmctrl</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

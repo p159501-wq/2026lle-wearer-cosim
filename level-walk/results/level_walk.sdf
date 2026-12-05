@@ -1,0 +1,3762 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="level_walk">
+    <physics name="level_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics" />
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands" />
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster" />
+    <plugin filename="ignition-gazebo-contact-system" name="ignition::gazebo::systems::Contact" />
+    <scene>
+      <ambient>.65 .65 .65 1</ambient>
+      <background>.80 .85 .91 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 8 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <diffuse>.94 .94 .94 1</diffuse>
+      <specular>.18 .18 .18 1</specular>
+      <direction>-.5 .24 -.88</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="ground_collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>2000 2000</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.9</mu>
+                <mu2>0.9</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="floor">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>2000 2000</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.72 0.75 0.77 1</ambient>
+            <diffuse>0.72 0.75 0.77 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="lane">
+          <pose>0 17 0.0006 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.4 48 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.44 0.5 0.53 1</ambient>
+            <diffuse>0.44 0.5 0.53 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="edge_-1">
+          <pose>-0.67 17 0.0017 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.018 48 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.89 0.88 0.81 1</ambient>
+            <diffuse>0.89 0.88 0.81 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="edge_1">
+          <pose>0.67 17 0.0017 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.018 48 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.89 0.88 0.81 1</ambient>
+            <diffuse>0.89 0.88 0.81 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-12">
+          <pose>-0.6 -6 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-12">
+          <pose>0.6 -6 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-11">
+          <pose>-0.6375 -5.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-11">
+          <pose>0.6375 -5.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-10">
+          <pose>-0.6 -5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-10">
+          <pose>0.6 -5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-9">
+          <pose>-0.6375 -4.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-9">
+          <pose>0.6375 -4.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-8">
+          <pose>-0.6 -4 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-8">
+          <pose>0.6 -4 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-7">
+          <pose>-0.6375 -3.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-7">
+          <pose>0.6375 -3.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-6">
+          <pose>-0.6 -3 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-6">
+          <pose>0.6 -3 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-5">
+          <pose>-0.6375 -2.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-5">
+          <pose>0.6375 -2.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-4">
+          <pose>-0.6 -2 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-4">
+          <pose>0.6 -2 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-3">
+          <pose>-0.6375 -1.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-3">
+          <pose>0.6375 -1.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-2">
+          <pose>-0.6 -1 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-2">
+          <pose>0.6 -1 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_-1">
+          <pose>-0.6375 -0.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_-1">
+          <pose>0.6375 -0.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_0">
+          <pose>-0.6 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_0">
+          <pose>0.6 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_1">
+          <pose>-0.6375 0.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_1">
+          <pose>0.6375 0.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_2">
+          <pose>-0.6 1 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_2">
+          <pose>0.6 1 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_3">
+          <pose>-0.6375 1.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_3">
+          <pose>0.6375 1.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_4">
+          <pose>-0.6 2 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_4">
+          <pose>0.6 2 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_5">
+          <pose>-0.6375 2.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_5">
+          <pose>0.6375 2.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_6">
+          <pose>-0.6 3 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_6">
+          <pose>0.6 3 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_7">
+          <pose>-0.6375 3.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_7">
+          <pose>0.6375 3.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_8">
+          <pose>-0.6 4 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_8">
+          <pose>0.6 4 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_9">
+          <pose>-0.6375 4.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_9">
+          <pose>0.6375 4.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_10">
+          <pose>-0.6 5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_10">
+          <pose>0.6 5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_11">
+          <pose>-0.6375 5.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_11">
+          <pose>0.6375 5.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_12">
+          <pose>-0.6 6 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_12">
+          <pose>0.6 6 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_13">
+          <pose>-0.6375 6.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_13">
+          <pose>0.6375 6.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_14">
+          <pose>-0.6 7 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_14">
+          <pose>0.6 7 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_15">
+          <pose>-0.6375 7.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_15">
+          <pose>0.6375 7.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_16">
+          <pose>-0.6 8 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_16">
+          <pose>0.6 8 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_17">
+          <pose>-0.6375 8.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_17">
+          <pose>0.6375 8.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_18">
+          <pose>-0.6 9 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_18">
+          <pose>0.6 9 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_19">
+          <pose>-0.6375 9.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_19">
+          <pose>0.6375 9.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_20">
+          <pose>-0.6 10 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_20">
+          <pose>0.6 10 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_21">
+          <pose>-0.6375 10.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_21">
+          <pose>0.6375 10.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_22">
+          <pose>-0.6 11 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_22">
+          <pose>0.6 11 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_23">
+          <pose>-0.6375 11.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_23">
+          <pose>0.6375 11.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_24">
+          <pose>-0.6 12 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_24">
+          <pose>0.6 12 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_25">
+          <pose>-0.6375 12.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_25">
+          <pose>0.6375 12.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_26">
+          <pose>-0.6 13 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_26">
+          <pose>0.6 13 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_27">
+          <pose>-0.6375 13.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_27">
+          <pose>0.6375 13.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_28">
+          <pose>-0.6 14 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_28">
+          <pose>0.6 14 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_29">
+          <pose>-0.6375 14.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_29">
+          <pose>0.6375 14.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_30">
+          <pose>-0.6 15 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_30">
+          <pose>0.6 15 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_31">
+          <pose>-0.6375 15.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_31">
+          <pose>0.6375 15.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_32">
+          <pose>-0.6 16 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_32">
+          <pose>0.6 16 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_33">
+          <pose>-0.6375 16.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_33">
+          <pose>0.6375 16.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_34">
+          <pose>-0.6 17 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_34">
+          <pose>0.6 17 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_35">
+          <pose>-0.6375 17.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_35">
+          <pose>0.6375 17.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_36">
+          <pose>-0.6 18 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_36">
+          <pose>0.6 18 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_37">
+          <pose>-0.6375 18.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_37">
+          <pose>0.6375 18.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_38">
+          <pose>-0.6 19 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_38">
+          <pose>0.6 19 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_39">
+          <pose>-0.6375 19.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_39">
+          <pose>0.6375 19.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_40">
+          <pose>-0.6 20 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_40">
+          <pose>0.6 20 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_41">
+          <pose>-0.6375 20.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_41">
+          <pose>0.6375 20.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_42">
+          <pose>-0.6 21 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_42">
+          <pose>0.6 21 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_43">
+          <pose>-0.6375 21.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_43">
+          <pose>0.6375 21.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_44">
+          <pose>-0.6 22 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_44">
+          <pose>0.6 22 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_45">
+          <pose>-0.6375 22.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_45">
+          <pose>0.6375 22.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_46">
+          <pose>-0.6 23 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_46">
+          <pose>0.6 23 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_47">
+          <pose>-0.6375 23.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_47">
+          <pose>0.6375 23.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_48">
+          <pose>-0.6 24 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_48">
+          <pose>0.6 24 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_49">
+          <pose>-0.6375 24.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_49">
+          <pose>0.6375 24.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_50">
+          <pose>-0.6 25 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_50">
+          <pose>0.6 25 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_51">
+          <pose>-0.6375 25.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_51">
+          <pose>0.6375 25.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_52">
+          <pose>-0.6 26 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_52">
+          <pose>0.6 26 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_53">
+          <pose>-0.6375 26.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_53">
+          <pose>0.6375 26.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_54">
+          <pose>-0.6 27 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_54">
+          <pose>0.6 27 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_55">
+          <pose>-0.6375 27.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_55">
+          <pose>0.6375 27.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_56">
+          <pose>-0.6 28 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_56">
+          <pose>0.6 28 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_57">
+          <pose>-0.6375 28.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_57">
+          <pose>0.6375 28.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_58">
+          <pose>-0.6 29 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_58">
+          <pose>0.6 29 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_59">
+          <pose>-0.6375 29.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_59">
+          <pose>0.6375 29.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_60">
+          <pose>-0.6 30 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_60">
+          <pose>0.6 30 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_61">
+          <pose>-0.6375 30.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_61">
+          <pose>0.6375 30.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_62">
+          <pose>-0.6 31 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_62">
+          <pose>0.6 31 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_63">
+          <pose>-0.6375 31.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_63">
+          <pose>0.6375 31.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_64">
+          <pose>-0.6 32 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_64">
+          <pose>0.6 32 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_65">
+          <pose>-0.6375 32.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_65">
+          <pose>0.6375 32.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_66">
+          <pose>-0.6 33 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_66">
+          <pose>0.6 33 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_67">
+          <pose>-0.6375 33.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_67">
+          <pose>0.6375 33.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_68">
+          <pose>-0.6 34 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_68">
+          <pose>0.6 34 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_69">
+          <pose>-0.6375 34.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_69">
+          <pose>0.6375 34.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_70">
+          <pose>-0.6 35 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_70">
+          <pose>0.6 35 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_71">
+          <pose>-0.6375 35.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_71">
+          <pose>0.6375 35.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_72">
+          <pose>-0.6 36 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_72">
+          <pose>0.6 36 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_73">
+          <pose>-0.6375 36.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_73">
+          <pose>0.6375 36.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_74">
+          <pose>-0.6 37 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_74">
+          <pose>0.6 37 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_75">
+          <pose>-0.6375 37.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_75">
+          <pose>0.6375 37.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_76">
+          <pose>-0.6 38 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_76">
+          <pose>0.6 38 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_77">
+          <pose>-0.6375 38.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_77">
+          <pose>0.6375 38.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_78">
+          <pose>-0.6 39 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_78">
+          <pose>0.6 39 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_79">
+          <pose>-0.6375 39.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_79">
+          <pose>0.6375 39.5 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.065 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_-1_80">
+          <pose>-0.6 40 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="tick_1_80">
+          <pose>0.6 40 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.14 0.016 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.79 0.4 1</ambient>
+            <diffuse>0.95 0.79 0.4 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wearer_exo" canonical_link="base_link">
+      <pose>0 0 0.033 0 0 0</pose>
+      <self_collide>false</self_collide>
+      <link name="base_link">
+        <visual name="original_exoskeleton">
+          <pose>0.193 -0.26 0.845 0 0 3.14</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/lle/2026lle/lle/meshes/base_link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.35 0.68 1</ambient>
+            <diffuse>0.07 0.35 0.68 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="trouser_pelvis">
+          <pose>0 0.018 0.917 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.176 0.106 0.12</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.16 0.22 0.27 1</ambient>
+            <diffuse>0.16 0.22 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="trouser_pelvis_contact">
+          <pose>0 0.018 0.917 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.31328 0.18868 0.2136</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="shirt_waist">
+          <pose>0 0.026 1.069 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.147 0.108 0.174</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.73 0.29 0.12 1</ambient>
+            <diffuse>0.73 0.29 0.12 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="shirt_waist_contact">
+          <pose>0 0.026 1.069 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.26166 0.19224 0.30972</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="shirt_chest">
+          <pose>0 0.028 1.232 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.192 0.122 0.199</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.73 0.29 0.12 1</ambient>
+            <diffuse>0.73 0.29 0.12 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="shirt_chest_contact">
+          <pose>0 0.028 1.232 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.34176 0.21716 0.35422</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="collar">
+          <pose>0 0.025 1.378 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.083 0.077 0.038</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.51 0.17 0.08 1</ambient>
+            <diffuse>0.51 0.17 0.08 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="neck">
+          <pose>0 0.028 1.412 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.05 0.052 0.061</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="neck_contact">
+          <pose>0 0.028 1.412 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.089 0.09256 0.10858</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="head">
+          <pose>0 0.038 1.554 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.086 0.1 0.125</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="head_contact">
+          <pose>0 0.038 1.554 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.15308 0.178 0.2225</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="hair">
+          <pose>0 0.024 1.612 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.087 0.098 0.076</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.1 0.066 0.052 1</ambient>
+            <diffuse>0.1 0.066 0.052 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="nose">
+          <pose>0 0.133 1.547 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.016 0.02 0.022</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="eye_r">
+          <pose>0.033 0.128 1.569 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.008 0.006 0.005</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.1 0.066 0.052 1</ambient>
+            <diffuse>0.1 0.066 0.052 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="ear_r">
+          <pose>0.085 0.025 1.543 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.013 0.021 0.026</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="eye_l">
+          <pose>-0.033 0.128 1.569 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.008 0.006 0.005</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.1 0.066 0.052 1</ambient>
+            <diffuse>0.1 0.066 0.052 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="ear_l">
+          <pose>-0.085 0.025 1.543 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.013 0.021 0.026</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0 0.02622574643 1.149849456 0 0 0</pose>
+          <mass>34.7334251303</mass>
+          <inertia>
+            <ixx>2.24554906774</ixx>
+            <ixy>-3.18755438711e-17</ixy>
+            <ixz>-6.24500451352e-17</ixz>
+            <iyy>2.35835946401</iyy>
+            <iyz>-0.0528616789468</iyz>
+            <izz>0.285681353366</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="right_femur">
+        <pose relative_to="base_link">0.26 0 0.885 0 0 0</pose>
+        <visual name="original_exoskeleton">
+          <pose>-0.025 0 0 3.14 1.57 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/lle/2026lle/lle/meshes/right_femur.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.42 0.78 1</ambient>
+            <diffuse>0.07 0.42 0.78 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="trousers_right_femur">
+          <pose>-0.1075 0.011 -0.205 0 3.053042994 -0.278299659</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.071 0.077 0.220806341</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.16 0.22 0.27 1</ambient>
+            <diffuse>0.16 0.22 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="trousers_right_femur_contact">
+          <pose>-0.1075 0.011 -0.205 0 3.053042994 -0.278299659</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0639</radius>
+              <length>0.3974514138183306</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="brace_cuff_right_femur">
+          <pose>-0.10995 0.0117 -0.1763 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.075</radius>
+              <length>0.044</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.15 0.18 1</ambient>
+            <diffuse>0.1 0.15 0.18 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="cuff_mount_right_femur">
+          <pose>-0.064975 0.0117 -0.1763 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.11495 0.05 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.07 0.35 0.68 1</ambient>
+            <diffuse>0.07 0.35 0.68 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <inertial>
+          <pose>-0.1028863354 0.01052790408 -0.1962018489 0 0 0</pose>
+          <mass>6.85939</mass>
+          <inertia>
+            <ixx>0.0832939482846</ixx>
+            <ixy>0.000143702616678</ixy>
+            <ixz>-0.00128347199735</ixz>
+            <iyy>0.0915298521409</iyy>
+            <iyz>-0.000753621162603</iyz>
+            <izz>0.0239990162468</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="right_leg">
+        <pose relative_to="right_femur">0.02 0 -0.41 0 0 0</pose>
+        <visual name="original_exoskeleton">
+          <pose>-0.045 0 0 1.57 0 1.57</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/lle/2026lle/lle/meshes/right_leg.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.42 0.78 1</ambient>
+            <diffuse>0.07 0.42 0.78 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="trousers_right_leg">
+          <pose>-0.1075 0.008 -0.2015 0 3.125705345 0.6747409422</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.053 0.059 0.2165254326</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.16 0.22 0.27 1</ambient>
+            <diffuse>0.16 0.22 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="trousers_right_leg_contact">
+          <pose>-0.1075 0.008 -0.2015 0 3.125705345 0.6747409422</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0477</radius>
+              <length>0.38974577874869887</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="brace_cuff_right_leg">
+          <pose>-0.10785 0.00772 -0.17329 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056999999999999995</radius>
+              <length>0.044</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.15 0.18 1</ambient>
+            <diffuse>0.1 0.15 0.18 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="cuff_mount_right_leg">
+          <pose>-0.076425 0.00772 -0.17329 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08785 0.05 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.07 0.35 0.68 1</ambient>
+            <diffuse>0.07 0.35 0.68 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="knee_cloth">
+          <pose>-0.11 0.006 0 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.053 0.054 0.05</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.16 0.22 0.27 1</ambient>
+            <diffuse>0.16 0.22 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="knee_cloth_contact">
+          <pose>-0.11 0.006 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.05</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>-0.1003315629 0.007466534916 -0.1880633482 0 0 0</pose>
+          <mass>3.23845</mass>
+          <inertia>
+            <ixx>0.0428150439787</ixx>
+            <ixy>0.000368270745476</ixy>
+            <ixz>-0.00403534587683</ixz>
+            <iyy>0.0407943563408</iyy>
+            <iyz>0.000495027076047</iyz>
+            <izz>0.0105608880706</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="right_foot">
+        <pose relative_to="right_leg">-0.065 0 -0.403 0 0 0</pose>
+        <visual name="original_exoskeleton">
+          <pose>0.02 0 0 1.57 0 -1.57</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/lle/2026lle/lle/meshes/right_foot.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.42 0.78 1</ambient>
+            <diffuse>0.07 0.42 0.78 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="outsole">
+          <pose>-0.04 0.065 -0.091 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.097 0.25 0.022</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="shoe_upper">
+          <pose>-0.04 0.065 -0.055 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.048 0.125 0.039</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.23 0.25 0.27 1</ambient>
+            <diffuse>0.23 0.25 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="lace_0">
+          <pose>-0.04 0.057 -0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.062 0.006 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="lace_1">
+          <pose>-0.04 0.078 -0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.062 0.006 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="lace_2">
+          <pose>-0.04 0.098 -0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.062 0.006 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="sole_r">
+          <pose>-0.04 0.065 -0.091 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.097 0.25 0.022</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.9</mu>
+                <mu2>0.9</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <sensor name="right_sole_sensor" type="contact">
+          <always_on>true</always_on>
+          <update_rate>0</update_rate>
+          <topic>/level_walk/right/shoe_contacts</topic>
+          <contact>
+            <collision>sole_r</collision>
+          </contact>
+        </sensor>
+        <inertial>
+          <pose>-0.03536381405 0.05746619784 -0.04862524432 0 0 0</pose>
+          <mass>0.99254</mass>
+          <inertia>
+            <ixx>0.00404516388682</ixx>
+            <ixy>0.000161066455961</ixy>
+            <ixz>-0.000166020924275</ixz>
+            <iyy>0.00153945927262</iyy>
+            <iyz>0.000428008126947</iyz>
+            <izz>0.00418191886768</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="left_femur">
+        <pose relative_to="base_link">-0.26 0 0.885 -0.02 0 0</pose>
+        <visual name="original_exoskeleton">
+          <pose>0.494 0 0 3.14 1.57 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/lle/2026lle/lle/meshes/left_femur.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.42 0.78 1</ambient>
+            <diffuse>0.07 0.42 0.78 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="trousers_left_femur">
+          <pose>0.122 0.0185 -0.2045 0 3.122499009 2.446854377</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.071 0.077 0.2195372827</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.16 0.22 0.27 1</ambient>
+            <diffuse>0.16 0.22 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="trousers_left_femur_contact">
+          <pose>0.122 0.0185 -0.2045 0 3.122499009 2.446854377</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0639</radius>
+              <length>0.3951671087970787</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="brace_cuff_left_femur">
+          <pose>0.12242 0.01815 -0.17587 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.075</radius>
+              <length>0.044</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.15 0.18 1</ambient>
+            <diffuse>0.1 0.15 0.18 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="cuff_mount_left_femur">
+          <pose>0.09371 0.01815 -0.17587 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08242 0.05 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.07 0.35 0.68 1</ambient>
+            <diffuse>0.07 0.35 0.68 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0.1167640271 0.01770602051 -0.1957233078 0 0 0</pose>
+          <mass>6.85939</mass>
+          <inertia>
+            <ixx>0.0825848144165</ixx>
+            <ixy>-0.00100105884025</ixy>
+            <ixz>0.0061343292744</ixz>
+            <iyy>0.0920844038697</iyy>
+            <iyz>0.00176067061726</iyz>
+            <izz>0.024570743635</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="left_leg">
+        <pose relative_to="left_femur">0.075 0.015 -0.409 0 0 0</pose>
+        <visual name="original_exoskeleton">
+          <pose>0 0 0 1.57 0 -1.57</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/lle/2026lle/lle/meshes/left_leg.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.42 0.78 1</ambient>
+            <diffuse>0.07 0.42 0.78 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="trousers_left_leg">
+          <pose>0.0445 0.008 -0.2015 0 3.131361979 1.325817664</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.053 0.059 0.2165105456</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.16 0.22 0.27 1</ambient>
+            <diffuse>0.16 0.22 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="trousers_left_leg_contact">
+          <pose>0.0445 0.008 -0.2015 0 3.131361979 1.325817664</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0477</radius>
+              <length>0.38971898213355194</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="brace_cuff_left_leg">
+          <pose>0.04443 0.00772 -0.17329 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.056999999999999995</radius>
+              <length>0.044</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.1 0.15 0.18 1</ambient>
+            <diffuse>0.1 0.15 0.18 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="cuff_mount_left_leg">
+          <pose>0.022215 0.00772 -0.17329 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06943 0.05 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.07 0.35 0.68 1</ambient>
+            <diffuse>0.07 0.35 0.68 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="knee_cloth">
+          <pose>0.044 0.006 0 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.053 0.054 0.05</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.16 0.22 0.27 1</ambient>
+            <diffuse>0.16 0.22 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="knee_cloth_contact">
+          <pose>0.044 0.006 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.05</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0.04153260047 0.007466534916 -0.1880633482 0 0 0</pose>
+          <mass>3.23845</mass>
+          <inertia>
+            <ixx>0.0425912811323</ixx>
+            <ixy>2.32338972183e-05</ixy>
+            <ixz>0.00187334194062</ixz>
+            <iyy>0.039084220729</iyy>
+            <iyz>0.000495027464944</iyz>
+            <izz>0.0086269112498</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="left_foot">
+        <pose relative_to="left_leg">0 0 -0.403 0 0 0</pose>
+        <visual name="original_exoskeleton">
+          <pose>0 0 0 1.57 0 1.57</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/lle/2026lle/lle/meshes/left_foot.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.07 0.42 0.78 1</ambient>
+            <diffuse>0.07 0.42 0.78 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="outsole">
+          <pose>0.045 0.065 -0.091 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.097 0.25 0.022</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="shoe_upper">
+          <pose>0.045 0.065 -0.055 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.048 0.125 0.039</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.23 0.25 0.27 1</ambient>
+            <diffuse>0.23 0.25 0.27 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="lace_0">
+          <pose>0.045 0.057 -0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.062 0.006 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="lace_1">
+          <pose>0.045 0.078 -0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.062 0.006 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <visual name="lace_2">
+          <pose>0.045 0.098 -0.022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.062 0.006 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.63 0.66 0.65 1</ambient>
+            <diffuse>0.63 0.66 0.65 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="sole_l">
+          <pose>0.045 0.065 -0.091 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.097 0.25 0.022</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.9</mu>
+                <mu2>0.9</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <sensor name="left_sole_sensor" type="contact">
+          <always_on>true</always_on>
+          <update_rate>0</update_rate>
+          <topic>/level_walk/left/shoe_contacts</topic>
+          <contact>
+            <collision>sole_l</collision>
+          </contact>
+        </sensor>
+        <inertial>
+          <pose>0.03978429081 0.05746619784 -0.04862524432 0 0 0</pose>
+          <mass>0.99254</mass>
+          <inertia>
+            <ixx>0.00404516388682</ixx>
+            <ixy>-0.000400861012957</ixy>
+            <ixz>0.000309456164809</ixz>
+            <iyy>0.00158268446254</iyy>
+            <iyz>0.000428008126947</iyz>
+            <izz>0.0042251440576</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="shoulder_r">
+        <pose relative_to="base_link">0.169 0.014 1.316 0 0 0</pose>
+        <visual name="sleeve_r">
+          <pose>0.0345 -0.0275 -0.128 0 2.809664278 -0.6729710326</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.055 0.061 0.1503901769</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.73 0.29 0.12 1</ambient>
+            <diffuse>0.73 0.29 0.12 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="sleeve_r_contact">
+          <pose>0.0345 -0.0275 -0.128 0 2.809664278 -0.6729710326</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0495</radius>
+              <length>0.2707023184132642</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="forearm_r">
+          <pose>0.08 -0.0115 -0.3565 0 2.721686288 1.323114968</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.04 0.044 0.1250613465</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="forearm_r_contact">
+          <pose>0.08 -0.0115 -0.3565 0 2.721686288 1.323114968</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.036000000000000004</radius>
+              <length>0.22511042375402665</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="hand_r">
+          <pose>0.091 0.044 -0.491 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.033 0.032 0.066</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="hand_r_contact">
+          <pose>0.091 0.044 -0.491 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05874 0.05696 0.11748</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0.05908609272 -0.01235761589 -0.2614437086 0 0 0</pose>
+          <mass>4.9075</mass>
+          <inertia>
+            <ixx>0.113958097052</ixx>
+            <ixy>-0.00189419919202</ixy>
+            <ixz>0.0189150398308</ixz>
+            <iyy>0.113845115691</iyy>
+            <iyz>0.0131027495164</iyz>
+            <izz>0.0121405840889</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="j_shoulder_r" type="revolute">
+        <pose relative_to="shoulder_r">0 0 0 0 0 0</pose>
+        <parent>base_link</parent>
+        <child>shoulder_r</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-0.65</lower>
+            <upper>0.65</upper>
+            <effort>25</effort>
+            <velocity>4</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.35</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="shoulder_l">
+        <pose relative_to="base_link">-0.169 0.014 1.316 0 0 0</pose>
+        <visual name="sleeve_l">
+          <pose>-0.0345 -0.0275 -0.128 0 2.809664278 -2.468621621</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.055 0.061 0.1503901769</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.73 0.29 0.12 1</ambient>
+            <diffuse>0.73 0.29 0.12 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="sleeve_l_contact">
+          <pose>-0.0345 -0.0275 -0.128 0 2.809664278 -2.468621621</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0495</radius>
+              <length>0.2707023184132642</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="forearm_l">
+          <pose>-0.08 -0.0115 -0.3565 0 2.721686288 1.818477686</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.04 0.044 0.1250613465</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="forearm_l_contact">
+          <pose>-0.08 -0.0115 -0.3565 0 2.721686288 1.818477686</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.036000000000000004</radius>
+              <length>0.22511042375402665</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="hand_l">
+          <pose>-0.091 0.044 -0.491 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>0.033 0.032 0.066</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <ambient>0.82 0.51 0.33 1</ambient>
+            <diffuse>0.82 0.51 0.33 1</diffuse>
+            <specular>.05 .05 .05 1</specular>
+          </material>
+        </visual>
+        <collision name="hand_l_contact">
+          <pose>-0.091 0.044 -0.491 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05874 0.05696 0.11748</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.5</mu>
+                <mu2>0.5</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>-0.05908609272 -0.01235761589 -0.2614437086 0 0 0</pose>
+          <mass>4.9075</mass>
+          <inertia>
+            <ixx>0.113958097052</ixx>
+            <ixy>0.00189419919202</ixy>
+            <ixz>-0.0189150398308</ixz>
+            <iyy>0.113845115691</iyy>
+            <iyz>0.0131027495164</iyz>
+            <izz>0.0121405840889</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="j_shoulder_l" type="revolute">
+        <pose relative_to="shoulder_l">0 0 0 0 0 0</pose>
+        <parent>base_link</parent>
+        <child>shoulder_l</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-0.65</lower>
+            <upper>0.65</upper>
+            <effort>25</effort>
+            <velocity>4</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.35</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="j_hip_r" type="revolute">
+        <pose relative_to="right_femur">0 0 0 0 0 0</pose>
+        <parent>base_link</parent>
+        <child>right_femur</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-2.5</lower>
+            <upper>2.5</upper>
+            <effort>150.0</effort>
+            <velocity>8.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="j_knee_r" type="revolute">
+        <pose relative_to="right_leg">0 0 0 0 0 0</pose>
+        <parent>right_femur</parent>
+        <child>right_leg</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-2.5</lower>
+            <upper>2.5</upper>
+            <effort>150.0</effort>
+            <velocity>8.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="j_foot_r" type="revolute">
+        <pose relative_to="right_foot">0 0 0 0 0 0</pose>
+        <parent>right_leg</parent>
+        <child>right_foot</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-1</lower>
+            <upper>1</upper>
+            <effort>100.0</effort>
+            <velocity>8.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="j_hip_l" type="revolute">
+        <pose relative_to="left_femur">0 0 0 0 0 0</pose>
+        <parent>base_link</parent>
+        <child>left_femur</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-2.5</lower>
+            <upper>2.5</upper>
+            <effort>150.0</effort>
+            <velocity>8.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="j_knee_l" type="revolute">
+        <pose relative_to="left_leg">0 0 0 0 0 0</pose>
+        <parent>left_femur</parent>
+        <child>left_leg</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-2.5</lower>
+            <upper>2.5</upper>
+            <effort>150.0</effort>
+            <velocity>8.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="j_foot_l" type="revolute">
+        <pose relative_to="left_foot">0 0 0 0 0 0</pose>
+        <parent>left_leg</parent>
+        <child>left_foot</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-1</lower>
+            <upper>1</upper>
+            <effort>100.0</effort>
+            <velocity>8.0</velocity>
+          </limit>
+          <dynamics>
+            <damping>0.05</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <plugin filename="libWearerWalk.so" name="lle_walk::WearerWalk" />
+      <plugin filename="libWearerWalk.so" name="lle_walk::WearerAudit" />
+    </model>
+  </world>
+</sdf>

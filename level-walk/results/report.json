@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "checks": {
+    "full_window_sampled": true,
+    "forward_progress": true,
+    "lateral_span": true,
+    "upright_height": true,
+    "upright_torso": true,
+    "floor_contact_coverage": true,
+    "flight_duration": true,
+    "alternating_support": true,
+    "right_swing": true,
+    "right_single_support": true,
+    "right_penetration": true,
+    "right_slip": true,
+    "left_swing": true,
+    "left_single_support": true,
+    "left_penetration": true,
+    "left_slip": true,
+    "bilateral_antiphase_arm_swing": true,
+    "majority_load_on_ground": true
+  },
+  "metrics": {
+    "samples": 801,
+    "sim_start_s": 4.0,
+    "sim_end_s": 12.0,
+    "max_sample_gap_s": 0.010000000000001563,
+    "forward_distance_m": 2.2985794369000003,
+    "mean_forward_speed_m_s": 0.28732242961250004,
+    "lateral_span_m": 0.023902375033,
+    "min_hip_height_m": 0.8758567655,
+    "max_torso_tilt_deg": 2.396326178124234,
+    "support_fraction": {
+      "right": 0.37875000000000003,
+      "left": 0.4,
+      "double": 0.22124999999999995,
+      "flight": 0.0
+    },
+    "max_flight_s": 0,
+    "single_support_sequence": [
+      {
+        "side": "left",
+        "start_s": 4.0,
+        "end_s": 4.61
+      },
+      {
+        "side": "right",
+        "start_s": 4.8,
+        "end_s": 5.41
+      },
+      {
+        "side": "left",
+        "start_s": 5.57,
+        "end_s": 6.21
+      },
+      {
+        "side": "right",
+        "start_s": 6.4,
+        "end_s": 7.01
+      },
+      {
+        "side": "left",
+        "start_s": 7.17,
+        "end_s": 7.81
+      },
+      {
+        "side": "right",
+        "start_s": 7.99,
+        "end_s": 8.6
+      },
+      {
+        "side": "left",
+        "start_s": 8.77,
+        "end_s": 9.41
+      },
+      {
+        "side": "right",
+        "start_s": 9.6,
+        "end_s": 10.2
+      },
+      {
+        "side": "left",
+        "start_s": 10.37,
+        "end_s": 11.01
+      },
+      {
+        "side": "right",
+        "start_s": 11.2,
+        "end_s": 11.8
+      }
+    ],
+    "alternations": 9,
+    "feet": {
+      "right": {
+        "max_measured_swing_clearance_m": 0.0893562182,
+        "max_penetration_m": 0.001112350825,
+        "longest_clearance_episode_s": 0.4500000000000002,
+        "stance_slip_median_m_s": 0.0003009732442,
+        "stance_slip_p95_m_s": 0.008138536357099947,
+        "stance_slip_samples": 475
+      },
+      "left": {
+        "max_measured_swing_clearance_m": 0.08786133267,
+        "max_penetration_m": 0.001296165141,
+        "longest_clearance_episode_s": 0.4300000000000015,
+        "stance_slip_median_m_s": 0.0006661773071,
+        "stance_slip_p95_m_s": 0.0028382405952,
+        "stance_slip_samples": 493
+      }
+    },
+    "max_abs_forward_assist_N": 0.0,
+    "shoulder_swing": {
+      "available": true,
+      "samples": 800,
+      "interval_s": [
+        4.002,
+        11.992
+      ],
+      "right": {
+        "minimum_deg": -16.419483067309013,
+        "maximum_deg": 15.979240001926359,
+        "peak_to_peak_deg": 32.39872306923537
+      },
+      "left": {
+        "minimum_deg": -16.40586196975803,
+        "maximum_deg": 15.927949851430279,
+        "peak_to_peak_deg": 32.333811821188306
+      },
+      "zero_lag_pearson_r": -0.9960598428639724
+    },
+    "ground_load_estimate": {
+      "method": "Vertical momentum balance for the combined mass of all model links, including both upper limbs. The estimate includes ground loads on every body collider. Attribution to the two feet requires independent confirmation that all non-foot colliders remained clear. The sole sensors alone cannot establish this, especially during falls. COM velocities at the endpoints use central differences.",
+      "scope": "all_ground_contacts",
+      "interval_s": [
+        4.01,
+        11.99
+      ],
+      "human_exoskeleton_mass_kg": 66.72918513,
+      "mean_assist_upward_N": 74.60093170878457,
+      "mean_ground_upward_N": 580.0605662674645,
+      "mean_ground_bodyweights": 0.8861117866681963
+    }
+  },
+  "limits": {
+    "minimum_forward_mean_m_s": 0.08,
+    "maximum_lateral_span_m": 0.18,
+    "minimum_hip_height_m": 0.65,
+    "maximum_torso_tilt_deg": 22.0,
+    "maximum_sole_penetration_m": 0.015,
+    "minimum_swing_clearance_m": 0.02,
+    "minimum_clearance_episode_s": 0.05,
+    "minimum_any_floor_contact_fraction": 0.9,
+    "maximum_flight_s": 0.15,
+    "minimum_single_support_fraction_each": 0.08,
+    "minimum_single_support_episode_s": 0.1,
+    "minimum_alternations": 4,
+    "maximum_median_stance_slip_m_s": 0.04,
+    "maximum_p95_stance_slip_m_s": 0.2,
+    "maximum_data_gap_s": 0.035,
+    "minimum_mean_ground_load_bodyweights_if_audited": 0.5,
+    "minimum_each_shoulder_peak_to_peak_deg": 15.0,
+    "maximum_antiphase_shoulder_correlation": -0.7
+  },
+  "source": "contact.csv",
+  "window_requested_s": [
+    4.0,
+    12.0
+  ],
+  "method": "Gazebo simulation time; true contact pairs of each shoe sole with the ground. Sole height derives from the lowest of eight measured collision-box corners. Slip is horizontal material-point speed at the contact patch over consecutive contact samples. Support fractions use simulation-time intervals. Floor contacts alone do not give ground reaction force."
+}
